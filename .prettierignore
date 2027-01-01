@@ -1,0 +1,11 @@
+.tooling/
+.next/
+out/
+test-results/
+playwright-report/
+package-lock.json
+next-env.d.ts
+AGENTS.md
+PRD.md
+IMPLEMENTATION_PLAN.md
+*.svg

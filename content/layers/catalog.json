@@ -1,0 +1,139 @@
+[
+  {
+    "id": "datacenter",
+    "title": "Datacenter",
+    "category": "layer",
+    "summary": "Provides space, power and cooling for the equipment.",
+    "related": ["racks", "electrical", "cooling"]
+  },
+  {
+    "id": "network",
+    "title": "Networking and storage",
+    "category": "layer",
+    "summary": "Moves data and keeps it available to jobs.",
+    "related": ["compute", "workloads"]
+  },
+  {
+    "id": "compute",
+    "title": "Compute",
+    "category": "layer",
+    "summary": "Runs the calculations that train and serve models.",
+    "related": ["network", "software"]
+  },
+  {
+    "id": "software",
+    "title": "Software stack",
+    "category": "layer",
+    "summary": "Turns hardware into resources that jobs can use.",
+    "related": ["compute", "workloads"]
+  },
+  {
+    "id": "workloads",
+    "title": "Workloads",
+    "category": "layer",
+    "summary": "Uses the factory to train, adapt and run AI models.",
+    "related": ["software", "network"]
+  },
+  {
+    "id": "operations",
+    "title": "Operations",
+    "category": "cross-layer",
+    "summary": "Keeps the factory reliable across all five layers.",
+    "related": ["datacenter", "network", "compute", "software", "workloads"]
+  },
+  {
+    "id": "facility",
+    "title": "Facility",
+    "category": "component",
+    "parent": "datacenter",
+    "summary": "Houses the equipment and the systems that support it.",
+    "examples": ["A data hall with separate rooms for electrical equipment."],
+    "related": ["racks", "cooling", "security"]
+  },
+  {
+    "id": "racks",
+    "title": "Server racks",
+    "category": "component",
+    "parent": "datacenter",
+    "summary": "Hold servers and connect them to site services.",
+    "examples": [
+      "A cabinet with several server trays and a rack power distribution unit."
+    ],
+    "related": ["electrical", "cooling", "network"]
+  },
+  {
+    "id": "electrical",
+    "title": "Electrical supply and distribution",
+    "sceneLabel": "Power supply",
+    "category": "component",
+    "parent": "datacenter",
+    "summary": "Brings electricity into the site and routes it to equipment.",
+    "examples": [
+      "Utility service feeding switchgear and protected circuits to a data hall."
+    ],
+    "related": ["ups", "generator", "racks"],
+    "animation": "power"
+  },
+  {
+    "id": "ups",
+    "title": "Uninterruptible power supply (UPS)",
+    "sceneLabel": "UPS",
+    "category": "component",
+    "parent": "datacenter",
+    "summary": "Provides short-term power during interruptions.",
+    "examples": [
+      "A battery-backed UPS serving a row of racks while a standby generator starts."
+    ],
+    "related": ["electrical", "generator", "racks"],
+    "animation": "power"
+  },
+  {
+    "id": "generator",
+    "title": "Backup generation",
+    "sceneLabel": "Backup generator",
+    "category": "component",
+    "parent": "datacenter",
+    "summary": "Supplies backup power after a sustained interruption.",
+    "examples": [
+      "A standby diesel generator serving a data hall during a utility outage."
+    ],
+    "related": ["electrical", "ups"],
+    "animation": "power"
+  },
+  {
+    "id": "cooling",
+    "title": "Cooling and heat rejection",
+    "sceneLabel": "Cooling",
+    "category": "component",
+    "parent": "datacenter",
+    "summary": "Carries heat away from operating servers.",
+    "examples": [
+      "A liquid-cooled rack linked to a heat exchanger and an outdoor dry cooler."
+    ],
+    "related": ["racks", "monitoring"],
+    "animation": "cooling"
+  },
+  {
+    "id": "security",
+    "title": "Physical security",
+    "category": "component",
+    "parent": "datacenter",
+    "summary": "Controls who can enter and handle equipment.",
+    "examples": [
+      "An access-controlled entrance to a data hall with escorted visitors."
+    ],
+    "related": ["facility", "racks"]
+  },
+  {
+    "id": "monitoring",
+    "title": "Environmental monitoring",
+    "sceneLabel": "Monitoring",
+    "category": "component",
+    "parent": "datacenter",
+    "summary": "Measures conditions around the equipment.",
+    "examples": [
+      "Temperature probes at rack air intakes that trigger an alert when a threshold is crossed."
+    ],
+    "related": ["cooling", "operations"]
+  }
+]

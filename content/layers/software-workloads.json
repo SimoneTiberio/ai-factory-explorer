@@ -1,0 +1,145 @@
+[
+  {
+    "id": "operating-system",
+    "title": "Operating systems",
+    "sceneLabel": "Operating systems",
+    "category": "component",
+    "parent": "software",
+    "summary": "Manages the host system and provides common services to applications.",
+    "examples": [
+      "Linux runs the host services and launches the process that prepares training data."
+    ],
+    "related": ["drivers-cuda", "containers"],
+    "animation": "schedule"
+  },
+  {
+    "id": "drivers-cuda",
+    "title": "Drivers and CUDA",
+    "sceneLabel": "Drivers and CUDA",
+    "category": "component",
+    "parent": "software",
+    "summary": "Connects application libraries to accelerator hardware.",
+    "examples": [
+      "A PyTorch job uses a CUDA-enabled build and a compatible host driver."
+    ],
+    "related": ["operating-system", "gpu-server", "pytorch"],
+    "animation": "schedule"
+  },
+  {
+    "id": "containers",
+    "title": "Containers",
+    "sceneLabel": "Containers",
+    "category": "component",
+    "parent": "software",
+    "summary": "Packages application code and its dependencies.",
+    "examples": [
+      "A training image includes Python and the framework libraries needed by a job."
+    ],
+    "related": ["operating-system", "kubernetes", "drivers-cuda"],
+    "animation": "schedule"
+  },
+  {
+    "id": "kubernetes",
+    "title": "Kubernetes",
+    "sceneLabel": "Kubernetes",
+    "category": "component",
+    "parent": "software",
+    "summary": "Orchestrates container workloads across a cluster.",
+    "examples": [
+      "A model-serving Pod requesting a GPU is assigned to a node with one available."
+    ],
+    "related": ["containers", "scheduling", "serving"],
+    "animation": "schedule"
+  },
+  {
+    "id": "slurm",
+    "title": "Slurm",
+    "sceneLabel": "Slurm",
+    "category": "component",
+    "parent": "software",
+    "summary": "Queues batch jobs and allocates cluster resources.",
+    "examples": [
+      "A training script requests a total of eight GPUs across several nodes."
+    ],
+    "related": ["scheduling", "training", "gpu-server"],
+    "animation": "schedule"
+  },
+  {
+    "id": "pytorch",
+    "title": "PyTorch",
+    "sceneLabel": "PyTorch",
+    "category": "component",
+    "parent": "software",
+    "summary": "Provides building blocks for machine learning models.",
+    "examples": [
+      "A training script computes a loss, calculates gradients, and updates weights using PyTorch."
+    ],
+    "related": ["drivers-cuda", "training", "memory"],
+    "animation": "schedule"
+  },
+  {
+    "id": "scheduling",
+    "title": "Workload scheduling and allocation",
+    "sceneLabel": "Scheduling",
+    "category": "component",
+    "parent": "software",
+    "summary": "Decides where and when jobs run and what resources they receive.",
+    "examples": [
+      "A four-GPU job waits until a suitable allocation becomes available."
+    ],
+    "related": ["slurm", "kubernetes", "gpu-server"],
+    "animation": "schedule"
+  },
+  {
+    "id": "serving",
+    "title": "Model-serving software",
+    "sceneLabel": "Model serving",
+    "category": "component",
+    "parent": "software",
+    "summary": "Loads a trained model and handles requests for predictions.",
+    "examples": [
+      "A model server batches compatible document classification requests."
+    ],
+    "related": ["inference", "containers", "shared-storage"],
+    "animation": "schedule"
+  },
+  {
+    "id": "training",
+    "title": "Model training",
+    "sceneLabel": "Model training",
+    "category": "component",
+    "parent": "workloads",
+    "summary": "Learns model parameters from data and saves them for later use.",
+    "examples": [
+      "Training an image classifier from labeled photos produces learned weights and validation results."
+    ],
+    "related": ["shared-storage", "gpu-server", "pytorch", "fine-tuning"],
+    "animation": "execution"
+  },
+  {
+    "id": "fine-tuning",
+    "title": "Fine-tuning",
+    "sceneLabel": "Fine-tuning",
+    "category": "component",
+    "parent": "workloads",
+    "summary": "Adapts an existing model using targeted examples.",
+    "examples": [
+      "Fine-tune a language model on equipment manual questions and answers."
+    ],
+    "related": ["training", "shared-storage", "inference"],
+    "animation": "execution"
+  },
+  {
+    "id": "inference",
+    "title": "Inference",
+    "sceneLabel": "Inference",
+    "category": "component",
+    "parent": "workloads",
+    "summary": "Uses learned model weights to produce outputs for new inputs.",
+    "examples": [
+      "A document classifier returns a category for a new document."
+    ],
+    "related": ["serving", "fine-tuning", "memory"],
+    "animation": "execution"
+  }
+]

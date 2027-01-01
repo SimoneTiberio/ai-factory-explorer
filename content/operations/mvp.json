@@ -1,0 +1,208 @@
+[
+  {
+    "id": "facilities-team",
+    "title": "Facilities",
+    "sceneLabel": "Facilities",
+    "category": "component",
+    "parent": "operations",
+    "summary": "The team that owns building services such as power and cooling.",
+    "examples": [
+      "Facilities investigates an abnormal cooling reading and tells reliability which racks could be affected."
+    ],
+    "related": ["electrical", "cooling", "reliability-team"],
+    "animation": "handoff"
+  },
+  {
+    "id": "network-team",
+    "title": "Network engineering",
+    "sceneLabel": "Network team",
+    "category": "component",
+    "parent": "operations",
+    "summary": "The team that owns fabric connectivity and network operations.",
+    "examples": [
+      "The team investigates an increase in link errors and shares the affected path with the incident lead."
+    ],
+    "related": ["switches", "network-planes", "reliability-team"],
+    "animation": "handoff"
+  },
+  {
+    "id": "storage-team",
+    "title": "Storage engineering",
+    "sceneLabel": "Storage team",
+    "category": "component",
+    "parent": "operations",
+    "summary": "The team that owns storage services, durability and access.",
+    "examples": [
+      "Storage engineering investigates high read latency that delays a training job."
+    ],
+    "related": ["shared-storage", "storage-types", "platform-team"],
+    "animation": "handoff"
+  },
+  {
+    "id": "platform-team",
+    "title": "Compute and platform engineering",
+    "sceneLabel": "Platform team",
+    "category": "component",
+    "parent": "operations",
+    "summary": "The team that operates compute nodes and the platform that runs jobs.",
+    "examples": [
+      "Platform engineering takes a maintenance node out of scheduling before repairs."
+    ],
+    "related": ["gpu-server", "scheduling", "reliability-team"],
+    "animation": "handoff"
+  },
+  {
+    "id": "reliability-team",
+    "title": "Site reliability and service operations",
+    "sceneLabel": "Reliability team",
+    "category": "component",
+    "parent": "operations",
+    "summary": "The team that coordinates service reliability and incident response.",
+    "examples": [
+      "The on-call lead assigns investigation owners and maintains a timeline visible to response teams."
+    ],
+    "related": ["incident-response", "facilities-team", "support-team"],
+    "animation": "handoff"
+  },
+  {
+    "id": "security-team",
+    "title": "Security operations",
+    "sceneLabel": "Security team",
+    "category": "component",
+    "parent": "operations",
+    "summary": "The team that monitors and coordinates security response across the platform.",
+    "examples": [
+      "Security and platform teams review an unexpected privileged access event together."
+    ],
+    "related": ["security", "incident-response", "reliability-team"],
+    "animation": "handoff"
+  },
+  {
+    "id": "support-team",
+    "title": "Customer support",
+    "sceneLabel": "Customer support",
+    "category": "component",
+    "parent": "operations",
+    "summary": "The team that takes user reports and communicates service updates.",
+    "examples": [
+      "Support links multiple reports of slow job starts to an incident and shares the current status."
+    ],
+    "related": ["ticketing", "reliability-team", "capacity-reporting"],
+    "animation": "handoff"
+  },
+  {
+    "id": "monitor-alert",
+    "title": "Monitoring and alerting",
+    "sceneLabel": "Monitoring & alerts",
+    "category": "component",
+    "parent": "operations",
+    "summary": "The process of observing system behavior and notifying staff when action is needed.",
+    "examples": ["A sustained increase in error rate pages the service owner."],
+    "related": ["dashboards", "metrics-logs", "alerting-tools"],
+    "animation": "handoff"
+  },
+  {
+    "id": "incident-response",
+    "title": "Incident response and escalation",
+    "sceneLabel": "Incident response",
+    "category": "component",
+    "parent": "operations",
+    "summary": "The process of assessing a service issue, assigning ownership and coordinating a response.",
+    "examples": [
+      "Service operations opens an incident and asks storage and network staff to investigate a slowdown."
+    ],
+    "related": ["reliability-team", "support-team", "ticketing"],
+    "animation": "handoff"
+  },
+  {
+    "id": "maintenance-change",
+    "title": "Maintenance and change management",
+    "sceneLabel": "Maintenance",
+    "category": "component",
+    "parent": "operations",
+    "summary": "The process for scheduling maintenance and controlling changes to the factory.",
+    "examples": [
+      "A platform team drains a host before a firmware update and checks it before adding it back."
+    ],
+    "related": ["platform-team", "ticketing", "automation"],
+    "animation": "handoff"
+  },
+  {
+    "id": "capacity-reporting",
+    "title": "Capacity planning and service reporting",
+    "sceneLabel": "Capacity & reporting",
+    "category": "component",
+    "parent": "operations",
+    "summary": "The process of reviewing service results and forecasting demand for resources.",
+    "examples": [
+      "A monthly review finds a growing peak queue and checks compute, network and power headroom."
+    ],
+    "related": ["dashboards", "platform-team", "support-team"],
+    "animation": "handoff"
+  },
+  {
+    "id": "dashboards",
+    "title": "Dashboards",
+    "sceneLabel": "Dashboards",
+    "category": "component",
+    "parent": "operations",
+    "summary": "Views that combine important operational signals.",
+    "examples": [
+      "A Grafana dashboard compares rack temperatures and job errors during a maintenance window."
+    ],
+    "related": ["metrics-logs", "monitor-alert"],
+    "animation": "handoff"
+  },
+  {
+    "id": "metrics-logs",
+    "title": "Metrics and logs",
+    "sceneLabel": "Metrics & logs",
+    "category": "component",
+    "parent": "operations",
+    "summary": "Numerical time series and event records used to understand system behavior.",
+    "examples": [
+      "Prometheus collects time series, while NVIDIA Data Center GPU Manager (DCGM) can provide GPU health and utilization information."
+    ],
+    "related": ["dashboards", "alerting-tools", "server-management"],
+    "animation": "handoff"
+  },
+  {
+    "id": "alerting-tools",
+    "title": "Alert routing",
+    "sceneLabel": "Alert routing",
+    "category": "component",
+    "parent": "operations",
+    "summary": "Tools that deliver actionable notifications to the people responsible.",
+    "examples": [
+      "An alert router groups several related host alerts and pages the platform on-call contact."
+    ],
+    "related": ["metrics-logs", "monitor-alert", "ticketing"],
+    "animation": "handoff"
+  },
+  {
+    "id": "ticketing",
+    "title": "Ticketing and service management",
+    "sceneLabel": "Ticketing",
+    "category": "component",
+    "parent": "operations",
+    "summary": "Tools for recording ownership, decisions, and status of incidents and changes.",
+    "examples": [
+      "The incident lead links several user reports to one incident ticket and records the current owner."
+    ],
+    "related": ["incident-response", "maintenance-change", "support-team"],
+    "animation": "handoff"
+  },
+  {
+    "id": "automation",
+    "title": "Infrastructure management and automation",
+    "sceneLabel": "Automation",
+    "category": "component",
+    "parent": "operations",
+    "summary": "Tools that manage infrastructure through repeatable, controlled actions.",
+    "examples": [
+      "An approved automation job applies a baseline configuration to a maintenance node and reports the outcome."
+    ],
+    "related": ["maintenance-change", "platform-team", "server-management"],
+    "animation": "handoff"
+  }
+]

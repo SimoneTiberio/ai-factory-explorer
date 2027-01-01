@@ -1,0 +1,176 @@
+[
+  {
+    "id": "switches",
+    "title": "Network switches",
+    "sceneLabel": "Network switches",
+    "category": "component",
+    "parent": "network",
+    "summary": "Connect devices and send traffic toward its destination.",
+    "examples": [
+      "A rack switch links Ethernet-connected servers to the rest of a data hall."
+    ],
+    "related": ["ethernet", "infiniband"],
+    "animation": "data"
+  },
+  {
+    "id": "ethernet",
+    "title": "Ethernet",
+    "sceneLabel": "Ethernet",
+    "category": "component",
+    "parent": "network",
+    "summary": "Connects systems over wired local networks.",
+    "examples": ["A server reads a shared dataset over Ethernet."],
+    "related": ["switches", "network-planes"],
+    "animation": "data"
+  },
+  {
+    "id": "infiniband",
+    "title": "InfiniBand",
+    "sceneLabel": "InfiniBand",
+    "category": "component",
+    "parent": "network",
+    "summary": "Provides a fabric for low-latency, high-throughput traffic.",
+    "examples": ["Training servers exchange gradient updates over InfiniBand."],
+    "related": ["switches", "gpu-interconnect"],
+    "animation": "data"
+  },
+  {
+    "id": "network-planes",
+    "title": "Management and compute networks",
+    "sceneLabel": "Network roles",
+    "category": "component",
+    "parent": "network",
+    "summary": "Separates operator traffic from the traffic exchanged by jobs.",
+    "examples": [
+      "An operator reads server health while a training job exchanges updates on a dedicated fabric."
+    ],
+    "related": ["switches", "server-management"],
+    "animation": "data"
+  },
+  {
+    "id": "shared-storage",
+    "title": "Shared storage",
+    "sceneLabel": "Shared storage",
+    "category": "component",
+    "parent": "network",
+    "summary": "Makes datasets and saved model state available across servers.",
+    "examples": [
+      "A training job resumes on another server from its latest saved checkpoint."
+    ],
+    "related": ["storage-types", "training", "switches"],
+    "animation": "data"
+  },
+  {
+    "id": "storage-types",
+    "title": "Object, file and block storage",
+    "sceneLabel": "Storage types",
+    "category": "component",
+    "parent": "network",
+    "summary": "Three ways applications store and retrieve data.",
+    "examples": [
+      "Store model artifacts as objects, working files in a shared directory, and a database on a block volume."
+    ],
+    "related": ["shared-storage", "serving"],
+    "animation": "data"
+  },
+  {
+    "id": "cpu-server",
+    "title": "CPU servers",
+    "sceneLabel": "CPU servers",
+    "category": "component",
+    "parent": "compute",
+    "summary": "Run general-purpose software and coordinate accelerator work.",
+    "examples": [
+      "A CPU worker validates inputs and assembles batches before submitting them to an accelerator."
+    ],
+    "related": ["gpu-server", "memory"],
+    "animation": "parallel"
+  },
+  {
+    "id": "gpu-server",
+    "title": "GPU servers",
+    "sceneLabel": "GPU",
+    "category": "component",
+    "parent": "compute",
+    "summary": "Combine host processors and accelerators for parallel calculations.",
+    "examples": [
+      "A server with NVIDIA GPUs processes several training samples in parallel."
+    ],
+    "related": ["cpu-server", "memory", "gpu-interconnect"],
+    "animation": "parallel"
+  },
+  {
+    "id": "memory",
+    "title": "Host and accelerator memory",
+    "sceneLabel": "Memory",
+    "category": "component",
+    "parent": "compute",
+    "summary": "Keeps active data close to processors.",
+    "examples": [
+      "A model too large for one GPU is split across multiple devices."
+    ],
+    "related": ["cpu-server", "gpu-server", "training"],
+    "animation": "parallel"
+  },
+  {
+    "id": "accelerators",
+    "title": "AI accelerators",
+    "sceneLabel": "Accelerators",
+    "category": "component",
+    "parent": "compute",
+    "summary": "Specialized devices for repeated numerical operations.",
+    "examples": [
+      "A GPU or a tensor processing unit (TPU) runs matrix multiplication for a neural network."
+    ],
+    "related": ["gpu-server", "memory", "drivers-cuda"],
+    "animation": "parallel"
+  },
+  {
+    "id": "gpu-interconnect",
+    "title": "GPU interconnects",
+    "sceneLabel": "GPU interconnects",
+    "category": "component",
+    "parent": "compute",
+    "summary": "Moves data between accelerators that work together.",
+    "examples": ["NVIDIA NVLink connects GPUs within compatible systems."],
+    "related": ["gpu-server", "infiniband", "memory"],
+    "animation": "parallel"
+  },
+  {
+    "id": "server-management",
+    "title": "Server management",
+    "sceneLabel": "Server management",
+    "category": "component",
+    "parent": "compute",
+    "summary": "Lets operators observe and service compute nodes.",
+    "examples": [
+      "An operator checks hardware temperatures through a management interface after draining a node."
+    ],
+    "related": ["network-planes", "platform-team"],
+    "animation": "parallel"
+  },
+  {
+    "id": "rack-power",
+    "title": "Rack power distribution",
+    "sceneLabel": "Power distribution",
+    "category": "component",
+    "parent": "compute",
+    "summary": "Power shelves and a vertical busbar feed the rack trays.",
+    "examples": [
+      "A rack power shelf supplies direct current to trays through a shared busbar."
+    ],
+    "related": ["electrical", "ups", "gpu-server"]
+  },
+  {
+    "id": "rack-cooling",
+    "title": "Rack liquid cooling",
+    "sceneLabel": "Liquid cooling",
+    "category": "component",
+    "parent": "compute",
+    "summary": "Supply and return manifolds move coolant between the rack and its cooling system.",
+    "examples": [
+      "Quick-connect lines link cold plates to a rack manifold, while a rear-door heat exchanger can remove heat from exhaust air where used."
+    ],
+    "related": ["cooling", "gpu-server", "monitoring"]
+  }
+]
